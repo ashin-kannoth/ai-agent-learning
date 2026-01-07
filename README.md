@@ -1,27 +1,61 @@
 # Self-Improving AI Agent
 
-## Overview
-This project implements an AI agent that improves its behavior over time by learning from its own mistakes.
-The agent performs a task that requires tool usage and adapts based on past failures.
+## 🧠 Overview
+This project implements an AI agent that improves its behavior over time by learning from its own mistakes. The agent performs a simple task (math problem solving) and decides whether to use a required tool.
 
-## Task
-Solve a math problem by deciding whether to use a calculator tool.
+## 🔧 Tools
+- **Calculator** — used when a task requires arithmetic operations.
 
-## Tools
-- Calculator: Used for arithmetic operations.
+## 🧪 Task
+Solve:
+Math: 234 * 87
 
-## Evaluation
-After each run, the system evaluates whether:
-- A required tool was used
-- The tool output was correctly applied
+markdown
+Copy code
 
-## Learning Mechanism
-Failures are recorded in a persistent memory file (`memory.json`).
-Repeated mistakes reduce the probability of the agent skipping required tools in future runs.
+## 🧾 Evaluation
+Each run is evaluated for:
+- Tool usage correctness
+- Mistake types (e.g., missing a tool)
 
-## Demonstration
-Early runs show incorrect behavior (tool not used).
-Later runs show consistent success, proving improvement over time.
+## 📈 Learning
+The system stores past mistakes in a file (`memory.json`) and reduces the chance of repeating the same mistake.
 
-## Limitations
-Learning is rule-based and probabilistic, not full reinforcement learning.
+## 🧩 Example Runs
+
+Task: Math: 234 * 87
+Agent Response: {'tool_used': 'calculator', ...}
+Evaluation: Success
+
+Task: Math: 234 * 87
+Agent Response: {'tool_used': None, ...}
+Evaluation: Did not use calculator
+
+markdown
+Copy code
+
+Runs show improvement over time.
+
+## ⚙ How to Use
+
+1. Clone repo
+2. Create a venv
+3. Install Python
+4. Run: python main.py
+
+markdown
+Copy code
+
+## 🧠 Limitations
+- Rule-based learning (not full RL)
+⭐ 2. Add Example Logs File (Optional)
+You can include a plain text file like example_runs.txt containing your console output to show learning clearly:
+
+makefile
+Copy code
+Task: Math: 234 * 87
+Evaluation: Did not use calculator
+
+Task: Math: 234 * 87
+Evaluation: Success
+This makes your improvement easy to read
